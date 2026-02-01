@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToneMaster AI | Precision Audio Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@700&family=Rock+Salt&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --apple-red: #ff3b30;
+      --deep-black: #050505;
+      --soft-black: #121212;
+    }
+    body {
+      background-color: var(--deep-black);
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-oswald { font-family: 'Oswald', sans-serif; }
+    .font-rocksalt { font-family: 'Rock Salt', cursive; }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .apple-button {
+      background: linear-gradient(135deg, #ff3b30 0%, #a30000 100%);
+      color: white;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3);
+    }
+    .apple-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 59, 48, 0.5);
+      filter: brightness(1.2);
+    }
+    
+    .neon-pulse {
+      animation: pulse-red 2s infinite ease-in-out;
+    }
+    @keyframes pulse-red {
+      0%, 100% { opacity: 0.6; box-shadow: 0 0 10px rgba(255, 59, 48, 0.3); }
+      50% { opacity: 1; box-shadow: 0 0 30px rgba(255, 59, 48, 0.7); }
+    }
+
+    .sparkle-text {
+      background: linear-gradient(to right, #fff 20%, #ff3b30 40%, #ff3b30 60%, #fff 80%);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 4s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    .animate-fadeIn { animation: fadeIn 0.8s ease-out forwards; }
+    .animate-slideUp { animation: slideUp 0.8s ease-out forwards; }
+
+    /* Apple-style Hide Scrollbar but keep functionality */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }
+    
+    .hero-text {
+      background: linear-gradient(180deg, #fff 30%, #444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .rock-glow {
+      text-shadow: 0 0 20px rgba(255, 59, 48, 0.4);
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
+    "react-dom/client": "https://esm.sh/react-dom@^19.2.4/client",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
