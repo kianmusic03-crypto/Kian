@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  age           Int?
+  country       String?
+  currency      String   @default("TRY")
+  monthlyIncome Float?
+  incomeSource  String?
+  goal          String?
+  language      String   @default("tr")
+  isPremium     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  transactions Transaction[]
+  goals        Goal[]
+  analyses     Analysis[]
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  userId      String
+  date        DateTime
+  amount      Float
+  category    String
+  description String?
+  source      String
+  weekOf      DateTime
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, date, amount, description])
+}
+
+model Goal {
+  id            String    @id @default(cuid())
+  userId        String
+  title         String
+  targetAmount  Float
+  currentAmount Float     @default(0)
+  deadline      DateTime?
+  category      String
+  aiNote        String?
+  createdAt     DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Analysis {
+  id             String   @id @default(cuid())
+  userId         String
+  weekOf         DateTime
+  coachMessage   String
+  warnings       String[]
+  ruleViolations Json
+  priority       String
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model EBook {
+  id        Int      @id @default(autoincrement())
+  title     String
+  titleTr   String?
+  category  String
+  content   String
+  isPremium Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CoachConfig {
+  id           Int      @id @default(1)
+  tone         String   @default("balanced")
+  instructions String?
+  updatedAt    DateTime @updatedAt
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+}
